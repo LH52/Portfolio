@@ -1,0 +1,77 @@
+.hero-name {
+  margin: 0;
+  font-size: clamp(3.75rem, min(9vw, 17vh), 9.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+  font-stretch: 102%;
+  font-weight: 760;
+  transition: font-stretch 220ms ease-out, font-weight 220ms ease-out, color 160ms;
+}
+
+/* Aerospace: wider and heavier with thrust */
+.name-aerospace {
+  font-stretch: calc(88% + var(--power) * 37%);
+  font-weight: calc(640 + var(--power) * 260);
+}
+
+/* Lighting: from switched off to glowing */
+.name-lighting {
+  --lit: calc(var(--power) * 100%);
+  color: color-mix(in oklab, #fff6e0 var(--lit), #a79bdb);
+  filter:
+    drop-shadow(0 0 calc(var(--power) * 0.05em) rgb(255 206 120 / calc(var(--power) * 0.9)))
+    drop-shadow(0 0 calc(var(--power) * 0.24em) rgb(255 150 60 / calc(var(--power) * 0.85)));
+}
+
+/* Games and education move letters one by one */
+.name-games .letter,
+.name-education .letter {
+  display: inline-block;
+}
+
+.name-games .letter {
+  transform-origin: 50% 90%;
+}
+
+.name-education .letter {
+  transition: color 140ms, transform 140ms ease-out;
+}
+
+.name-education .letter[data-search='visited'] {
+  color: var(--gold);
+}
+
+.name-education .letter[data-search='current'] {
+  color: var(--accent);
+  transform: translateY(-0.04em) scale(1.14);
+}
+
+/* Grooming: barber pole stripes inside the letters */
+.name-grooming {
+  --stripe: 0;
+  --shift: calc(var(--stripe) * 0.8em);
+  width: fit-content;
+  padding-right: 0.06em;
+  color: transparent;
+  background: repeating-linear-gradient(
+    -52deg,
+    #fff calc(0em + var(--shift)) calc(0.24em + var(--shift)),
+    #ff6d94 calc(0.24em + var(--shift)) calc(0.4em + var(--shift)),
+    #fff calc(0.4em + var(--shift)) calc(0.64em + var(--shift)),
+    #7fb0ff calc(0.64em + var(--shift)) calc(0.8em + var(--shift))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@media (max-width: 800px) {
+  .hero-name {
+    font-size: clamp(3.4rem, min(19vw, 12svh), 7rem);
+  }
+}
+
+@media (max-height: 500px) and (min-width: 640px) {
+  .hero-name {
+    font-size: 4rem;
+  }
+}

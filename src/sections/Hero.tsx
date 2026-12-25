@@ -1,5 +1,6 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import Code from '../components/Code'
+import HeroName from '../components/HeroName'
 import Scene from '../components/Scene'
 import TypedRole from '../components/TypedRole'
 import { roles } from '../data/content'
@@ -30,7 +31,7 @@ export default function Hero({ industry, onIndustry }: Props) {
       <Scene industry={industry} power={power / 100} />
 
       <div className="hero-text">
-        <h1>Louay<br />Helou</h1>
+        <HeroName industry={industry} power={power / 100} />
         <p className="hero-role">I am a <TypedRole words={roles} /></p>
         <div className="hero-actions">
           <a className="button button-solid" href="#projects">Try my projects</a>

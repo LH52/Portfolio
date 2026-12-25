@@ -37,17 +37,6 @@
   position: relative;
 }
 
-/* The name gets wider and heavier as the slider goes up. */
-.hero h1 {
-  margin: 0;
-  font-size: clamp(3.75rem, min(9vw, 17vh), 9.5rem);
-  line-height: 0.86;
-  letter-spacing: -0.035em;
-  font-stretch: calc(88% + var(--power) * 37%);
-  font-weight: calc(640 + var(--power) * 260);
-  transition: font-stretch 220ms ease-out, font-weight 220ms ease-out;
-}
-
 .hero-role {
   margin-top: 1.5rem;
   font-size: clamp(1.25rem, 2.3vw, 1.85rem);
@@ -195,10 +184,6 @@
     padding: calc(var(--nav-h) + 1.25rem) var(--gutter) 1rem;
   }
 
-  .hero h1 {
-    font-size: clamp(3.4rem, min(19vw, 12svh), 7rem);
-  }
-
   .hero-role,
   .hero-actions {
     margin-top: 0.9rem;
@@ -234,10 +219,6 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-  }
-
-  .hero h1 {
-    font-size: 4rem;
   }
 
   .editor {
