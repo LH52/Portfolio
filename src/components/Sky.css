@@ -1,0 +1,41 @@
+.sky {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--night);
+}
+
+.sky-tall {
+  position: relative;
+  height: 320%;
+  will-change: transform;
+  background: linear-gradient(
+    #0b1038 0%,
+    #161c5c 34%,
+    #2d2b86 58%,
+    #4b35a0 74%,
+    #8a419f 86%,
+    #dc6f94 94%,
+    #ffcc70 100%
+  );
+}
+
+.sky-stars {
+  position: absolute;
+  inset: 0 0 45%;
+}
+
+.sky-stars i {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+}
+
+/* On a phone the text covers the whole width. */
+@media (max-width: 800px) {
+  .sky-stars {
+    opacity: 0.45;
+  }
+}

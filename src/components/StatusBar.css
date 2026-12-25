@@ -1,0 +1,64 @@
+.status {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: calc(var(--status-h) + env(safe-area-inset-bottom));
+  padding: 0 var(--gutter) env(safe-area-inset-bottom);
+  background: var(--panel);
+  font-family: var(--mono);
+  font-stretch: 80%;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.status-branch {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--gold);
+}
+
+.status-altitude {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.status button {
+  position: relative;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* bigger touch area than the bar is tall */
+.status button::after {
+  content: '';
+  position: absolute;
+  inset: -12px -12px 0;
+}
+
+.status button:hover {
+  color: var(--gold);
+}
+
+.status kbd {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid #7376c9;
+  border-radius: 4px;
+  font: inherit;
+}
+
+@media (max-width: 800px) {
+  .status {
+    gap: 1rem;
+  }
+
+  .status kbd {
+    display: none;
+  }
+}

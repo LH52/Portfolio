@@ -1,0 +1,73 @@
+.palette {
+  width: min(560px, 100vw - 2rem);
+  max-width: none;
+  margin: 14vh auto auto;
+  padding: 0;
+  border: 1px solid #6c6fc4;
+  border-radius: 10px;
+  background: var(--panel);
+  color: white;
+  overflow: hidden;
+}
+
+.palette::backdrop {
+  background: rgb(8 10 40 / 0.6);
+}
+
+.palette input {
+  width: 100%;
+  height: 56px;
+  padding: 0 1.1rem;
+  border: 0;
+  border-bottom: 1px solid #4b4ea3;
+  background: none;
+  font-size: 1.0625rem;
+}
+
+.palette input:focus {
+  outline: none;
+}
+
+.palette input::placeholder {
+  color: #b4b6e6;
+}
+
+.palette ul {
+  max-height: min(400px, 46vh);
+  margin: 0;
+  padding: 0.4rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.palette li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.palette li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #b4b6e6;
+  font-size: 0.875rem;
+}
+
+.palette li[aria-selected='true'] {
+  background: var(--gold);
+  color: var(--panel);
+}
+
+.palette li[aria-selected='true'] span {
+  color: inherit;
+}
+
+.palette p {
+  padding: 0.5rem 1.1rem 1.4rem;
+}

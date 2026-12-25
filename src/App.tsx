@@ -1,36 +1,53 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useCallback, useEffect, useState } from 'react'
+import { MotionConfig } from 'framer-motion'
+import Sky from './components/Sky'
+import Nav from './components/Nav'
+import StatusBar from './components/StatusBar'
+import CommandPalette from './components/CommandPalette'
+import { useActiveSection } from './hooks/useActiveSection'
+import type { Industry } from './data/industries'
+import Hero from './sections/Hero'
+import About from './sections/About'
+import Experience from './sections/Experience'
+import Projects from './sections/Projects'
+import Skills from './sections/Skills'
+import Education from './sections/Education'
+import Contact from './sections/Contact'
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [industry, setIndustry] = useState<Industry>('aerospace')
+  const [searching, setSearching] = useState(false)
+  const active = useActiveSection()
+  const openSearch = useCallback(() => setSearching(true), [])
+  const closeSearch = useCallback(() => setSearching(false), [])
+
+  useEffect(() => {
+    const shortcut = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setSearching((open) => !open)
+      }
+    }
+    window.addEventListener('keydown', shortcut)
+    return () => window.removeEventListener('keydown', shortcut)
+  }, [])
 
   return (
-    <>
-
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <MotionConfig reducedMotion="user">
+      <a className="skip-link" href="#about">Skip to content</a>
+      <Sky />
+      <Nav active={active} />
+      <main>
+        <Hero industry={industry} onIndustry={setIndustry} />
+        <About />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Education />
+        <Contact />
+      </main>
+      <StatusBar active={active} onSearch={openSearch} />
+      {searching && <CommandPalette onClose={closeSearch} onIndustry={setIndustry} />}
+    </MotionConfig>
   )
 }
-
-export default App

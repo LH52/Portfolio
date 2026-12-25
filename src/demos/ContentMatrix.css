@@ -1,0 +1,120 @@
+.matrix-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: var(--tint);
+}
+
+.matrix-bar p {
+  margin-left: auto;
+  font-weight: 650;
+}
+
+.matrix-reset {
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.matrix-reset:disabled {
+  opacity: 0.45;
+  text-decoration: none;
+  cursor: default;
+}
+
+.matrix-scroll {
+  overflow-x: auto;
+}
+
+.matrix table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.matrix th {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.matrix thead th {
+  border-bottom: 2px solid var(--ink);
+}
+
+.matrix tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: white;
+  border-bottom: 1px solid var(--rule);
+}
+
+.matrix .is-active th {
+  background: var(--ink);
+  color: white;
+}
+
+.matrix td {
+  position: relative;
+  padding: 0;
+  border: 1px solid var(--rule);
+}
+
+.matrix td input {
+  display: block;
+  width: 100%;
+  min-width: 168px;
+  height: 48px;
+  padding: 0 0.75rem;
+  border: 0;
+  background: none;
+  font-size: 1rem;
+  text-overflow: ellipsis;
+}
+
+.matrix td input::placeholder {
+  color: #6f72a0;
+}
+
+.matrix td input:focus {
+  outline: 3px solid var(--violet);
+  outline-offset: -3px;
+}
+
+.matrix .is-changed {
+  background: #fff0cf;
+}
+
+/* the same corner mark a spreadsheet uses */
+.matrix .is-changed::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  border: 5px solid;
+  border-color: #c2571a #c2571a transparent transparent;
+  pointer-events: none;
+}
+
+.matrix-code {
+  height: 208px;
+  margin: 0;
+  padding: 1rem;
+  overflow: auto;
+  background: var(--ink);
+  color: #e6e7ff;
+  font-family: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.matrix-code:focus-visible {
+  outline-color: var(--gold);
+  outline-offset: -3px;
+}

@@ -1,0 +1,9 @@
+.code {
+  font-family: var(--mono);
+  color: #e8e9ff;
+}
+
+.code-comment { color: #a3a7dd; }
+.code-string { color: #ffcc70; }
+.code-keyword { color: #f59ac4; }
+.code-number { color: #8fdcff; }

@@ -1,0 +1,126 @@
+.scanner-top {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--tint);
+}
+
+.scanner form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.scanner input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0.8rem;
+  border: 1.5px solid #8a8db8;
+  border-radius: 7px;
+  background: white;
+  font-size: 1rem;
+}
+
+.scanner input::placeholder {
+  color: var(--muted);
+}
+
+.keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.keywords button {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 36px;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.keywords button:hover {
+  background: #ffba45;
+}
+
+.listings {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listing {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 58px;
+  padding: 0.5rem 1rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 300ms;
+}
+
+.listing-title {
+  display: block;
+  font-weight: 600;
+}
+
+.listing-buyer {
+  color: var(--muted);
+}
+
+.listing-skipped .listing-title {
+  color: var(--muted);
+  font-weight: 450;
+}
+
+.listing-flagged {
+  background: #fff5df;
+}
+
+.listing mark {
+  padding: 0 0.15em;
+  border-radius: 3px;
+  background: var(--gold);
+  color: inherit;
+}
+
+.listing-flag {
+  flex: none;
+  color: #8a3b00;
+  font-weight: 700;
+}
+
+.listing-reading::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgb(75 53 160 / 0.22));
+  border-right: 2px solid var(--violet);
+  animation: scan 620ms linear;
+}
+
+@keyframes scan {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(290%); }
+}
+
+.scanner-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  font-weight: 650;
+}

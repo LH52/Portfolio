@@ -1,0 +1,45 @@
+.education {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: end;
+}
+
+.degrees {
+  display: grid;
+  gap: 2rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.degrees p {
+  margin-top: 0.25rem;
+  color: var(--text-soft);
+}
+
+.degrees .degree-dates {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.beyond dl {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1.5rem 0 0;
+}
+
+.beyond dt {
+  font-weight: 700;
+}
+
+.beyond dd {
+  margin: 0.15rem 0 0;
+  color: var(--text-soft);
+}
+
+@media (max-width: 800px) {
+  .education {
+    grid-template-columns: 1fr;
+  }
+}
