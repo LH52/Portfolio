@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { email, links } from '../data/content'
+import { links } from '../data/content'
 import { industries, type Industry } from '../data/industries'
 import './CommandPalette.css'
 
@@ -27,7 +27,7 @@ export default function CommandPalette({ onClose, onIndustry }: Props) {
     ...industries.map((i) => ({
       name: `Show ${i.tab.toLowerCase()} scene`, hint: 'Landing', run: () => { onIndustry(i.id); go('home') },
     })),
-    { name: 'Copy my email', hint: email, run: () => void navigator.clipboard?.writeText(email).catch(() => {}) },
+    { name: 'Send me an email', hint: 'Contact form', run: () => { go('contact'); document.getElementById('contact-name')?.focus({ preventScroll: true }) } },
     { name: 'Open GitHub', hint: 'New tab', run: () => void window.open(links.github, '_blank', 'noopener') },
     { name: 'Open LinkedIn', hint: 'New tab', run: () => void window.open(links.linkedin, '_blank', 'noopener') },
   ]

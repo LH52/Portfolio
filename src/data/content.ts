@@ -5,7 +5,9 @@ import concordia from '../assets/logos/concordia.png'
 import ubisoft from '../assets/logos/ubisoft.svg'
 import type { Industry } from './industries'
 
-export const email = 'Louayhelou52@gmail.com'
+// The contact form is delivered by https://web3forms.com. The key is read from
+// .env.local on your computer and from Render's settings online.
+export const contactKey: string = import.meta.env.VITE_WEB3FORMS_KEY ?? ''
 export const links = {
   linkedin: 'https://www.linkedin.com/in/louayhelou/',
   github: 'https://github.com/LH52',

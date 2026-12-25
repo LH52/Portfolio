@@ -9,11 +9,19 @@ npm run dev -- --host  # also open it from a phone on the same Wi-Fi
 npm run build          # production files in dist/
 ```
 
+## Contact form
+
+Copy `.env.example` to `.env.local` and add your Web3Forms key, then restart `npm run dev`.
+
+## Hosting
+
+`npm run build` then `npm start` serves the site from `server.js`. `render.yaml` holds the Render settings.
+
 ## Where to change things
 
 | What | File |
 | --- | --- |
-| Jobs, education, email and links | `src/data/content.ts` |
+| Jobs, education and links | `src/data/content.ts` |
 | Skills and the sentence shown for each | `src/data/skills.ts` |
 | Project text | `src/sections/Projects.tsx` |
 | Project demos | `src/demos/` |

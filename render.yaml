@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: louay-helou
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      # Render asks for the value, so it never has to be written in this file.
+      - key: VITE_WEB3FORMS_KEY
+        sync: false
