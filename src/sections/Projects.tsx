@@ -1,7 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
 import DemoFrame from '../demos/DemoFrame'
-import Workflow from '../demos/Workflow'
-import workflowSource from '../demos/pipeline.ts?raw'
 import TenderScanner from '../demos/TenderScanner'
 import scannerSource from '../demos/listings.ts?raw'
 import ContentMatrix from '../demos/ContentMatrix'
@@ -47,22 +45,6 @@ export default function Projects() {
         The originals belong to the companies I built them for, so I wrote small versions that run right
         here. All the data is made up. Press Code to read the file behind each one.
       </p>
-
-      <Project
-        title="Workflow generator"
-        made="Inspired by my work in aerospace"
-        industry="aerospace"
-        tools={['Automation', 'Data pipelines']}
-        file="pipeline.ts"
-        source={workflowSource}
-        demo={<Workflow />}
-      >
-        <p>
-          At Pratt &amp; Whitney Canada, I automate data extraction and the creation of workflows. This is a
-          generic example of the idea, with none of the company's data or tools in it.
-        </p>
-        <p>Choose the steps, run it, and watch a messy parts list get cleaned up.</p>
-      </Project>
 
       <Project
         title="Tender scanner"
