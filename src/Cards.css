@@ -12,6 +12,11 @@
   height: 245px;
 }
 
+img {
+  width: 100px;
+  height: 100px;
+}
+
 #card {
   position: absolute;
   inset: 0;

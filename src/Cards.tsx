@@ -1,6 +1,11 @@
 import './Cards.css'
 
-function Cards() {
+type CardsProps = {
+  language: string;
+  image: string;
+};
+
+function Cards({ language, image }: CardsProps) {
  
 
   return (
@@ -33,12 +38,8 @@ function Cards() {
     <div className="tracker tr-24"></div>
     <div className="tracker tr-25"></div>
     <div id="card">
-    <p id="prompt">HOVER OVER :D</p>
-      <div className="title">look mom,no JS</div>
-      <div className="subtitle">
-        mouse hover tracker
-      </div>
-      
+    <p id="prompt">{language}</p>
+      <img src={image} alt={`${language} logo`} className="title" />
     </div>
   </div>
 </div>
