@@ -2,7 +2,7 @@ import { motion, useAnimationControls } from "framer-motion";
 import { useEffect, useState } from "react";
 
 function TypingText({
-  words = ["Software Developer", "Full-Stack Developer", "Mobile Developer", "Game Developer"],
+  words = ["Software Developer", "Data Analyst", "Full-Stack Developer", "Mobile Developer", "Game Developer"],
   typingSpeed = 100,
   deleteSpeed = 50,
   delayBetweenWords = 1300,

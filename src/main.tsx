@@ -5,6 +5,7 @@ import Home from './home.tsx'
 import App from './App.tsx'
 import TopBar from './TopBar.tsx'
 import Landing from './Landing.tsx'
+import Experience from './Experience.tsx'
 import CardHolder from './CardHolder.tsx'
 
 createRoot(document.getElementById('root')!).render(
@@ -12,6 +13,7 @@ createRoot(document.getElementById('root')!).render(
     <TopBar />
     <Landing />
     <Home/>
+    <Experience />
     <CardHolder />
     <App />
     
